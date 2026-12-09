@@ -1,0 +1,33 @@
+﻿<Window x:Class="KochrezeptSammlung.ArchivWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Archiv"
+        Height="450"
+        Width="800">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Archivierte Rezepte"
+                   FontSize="24"
+                   Margin="0,0,0,15" />
+
+        <ListBox x:Name="ArchivListe"
+                 Grid.Row="1"
+                 DisplayMemberPath="Titel" />
+
+        <Button Grid.Row="2"
+        Content="Wiederherstellen"
+        Click="Wiederherstellen_Click"
+        HorizontalAlignment="Left"
+        Margin="0,15,0,0"
+        Padding="12,5" />
+
+    </Grid>
+</Window>

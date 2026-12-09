@@ -1,0 +1,40 @@
+﻿<Window x:Class="KochrezeptSammlung.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KochrezeptSammlung"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid>
+            <StackPanel Width="724"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center" Height="345">
+
+                <TextBlock Text="Kochrezept-Sammlung"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   TextAlignment="Center"
+                   Margin="0,0,0,20" />
+
+                <Button Content="Rezepte anzeigen"
+                Height="40"
+                Margin="0,0,0,10" Click="Anzeigen_Click" />
+
+                <Button Content="Zufall"
+                        Click="Zufall_Click"
+                        Height="40"
+                        Margin="0,0,0,10" />
+
+                <Button Content="Archiv"
+                        Click="Archiv_Click"
+                        Height="40"
+                        Margin="0,0,0,10" />
+                
+
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Window>
