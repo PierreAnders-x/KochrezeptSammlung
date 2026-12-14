@@ -1,0 +1,53 @@
+@model IEnumerable<KochrezeptSammlung.Models.Rezept>
+
+@{
+    ViewData["Title"] = "Archiv";
+}
+
+<h1>Rezeptarchiv</h1>
+
+<p class="text-muted">
+    Hier befinden sich deine archivierten Rezepte.
+</p>
+
+@* Archivierte Rezepte anzeigen *@
+@foreach (var rezept in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+
+            <h5>@rezept.Titel</h5>
+
+            <p>@rezept.Portionen Portionen</p>
+
+            <a asp-action="Details" asp-route-id="@rezept.Id" class="btn btn-outline-secondary">
+                Details ansehen
+            </a>
+
+            @* NEU: Rezept wiederherstellen *@
+            <form asp-controller="Rezepte" asp-action="Wiederherstellen" asp-route-id="@rezept.Id" method="post"
+                  class="mt-2">
+
+                <button type="submit" class="btn btn-success">
+                    Wiederherstellen
+                </button>
+
+            </form>
+
+            @* Archiviertes Rezept endgültig löschen *@
+            <form asp-controller="Rezepte" asp-action="Loeschen" asp-route-id="@rezept.Id" method="post" class="mt-2"
+                  onsubmit="return confirm('Möchtest du dieses Rezept wirklich endgültig löschen?');">
+
+                <button type="submit" class="btn btn-danger">
+                    Endgültig löschen
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Zur Rezeptliste
+</a>

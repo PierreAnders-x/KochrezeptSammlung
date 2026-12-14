@@ -1,0 +1,25 @@
+@model IEnumerable<KochrezeptSammlung.Models.Rezept>
+
+<h1>Kochrezeptsammlung</h1>
+@if (TempData["Meldung"] is string meldung)
+{
+    <div class="alert alert-info">
+        @meldung
+    </div>
+}
+
+<ul>
+    @* Für jedes Rezept eine Zeile anzeigen. *@
+    @foreach (var rezept in Model)
+    {
+        <li>
+            <a asp-action="Details" asp-route-id="@rezept.Id">@rezept.Titel</a>
+            – @rezept.Portionen Portionen
+        </li>
+    }
+    <a asp-controller="Rezepte" asp-action="Zufall" class="btn btn-primary">
+
+        Zufallsrezept
+
+    </a>
+</ul>

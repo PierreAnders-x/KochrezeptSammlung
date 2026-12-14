@@ -1,0 +1,392 @@
+
+@model KochrezeptSammlung.Models.Rezept
+
+@{
+    ViewData["Title"] = "Rezept bearbeiten";
+}
+
+<h1>Rezept bearbeiten</h1>
+
+<form asp-controller="Rezepte" asp-action="Edit" method="post">
+
+    @* ID des vorhandenen Rezepts übermitteln *@
+    <input type="hidden" asp-for="Id" />
+
+    @* Fehlermeldungen anzeigen *@
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    @* ==========================================
+       ALLGEMEINE REZEPTDATEN
+       ========================================== *@
+
+    <div class="mb-3">
+        <label asp-for="Titel" class="form-label">Rezeptname</label>
+
+        <input asp-for="Titel"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Portionen" class="form-label">Portionen</label>
+
+        <input asp-for="Portionen"
+               class="form-control"
+               type="number"
+               min="1"
+               required />
+    </div>
+
+    <hr />
+
+    @* ==========================================
+       ZUTATENLISTE
+       ========================================== *@
+
+    <h2>Zutaten</h2>
+
+    <div id="zutatenListe">
+
+        @* Gespeicherte Zutaten anzeigen *@
+        @for (int i = 0; i < Model.Zutaten.Count; i++)
+        {
+            <div class="row g-2 mb-2 zutatenZeile">
+
+                <div class="col-md-5">
+                    <input asp-for="Zutaten[i].Name"
+                           class="form-control"
+                           placeholder="Zutat"
+                           required />
+                </div>
+
+                <div class="col-md-3">
+                    <input asp-for="Zutaten[i].Menge"
+                           type="number"
+                           min="0.01"
+                           step="any"
+                           class="form-control"
+                           placeholder="Menge"
+                           required />
+                </div>
+
+                <div class="col-md-2">
+                    <input asp-for="Zutaten[i].Einheit"
+                           class="form-control"
+                           placeholder="Einheit"
+                           required />
+                </div>
+
+                <div class="col-md-2">
+                    <button type="button"
+                            class="btn btn-danger zutatEntfernen">
+                        Entfernen
+                    </button>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <button type="button"
+            id="zutatHinzufuegen"
+            class="btn btn-outline-success">
+
+        + Zutat hinzufügen
+
+    </button>
+
+    <hr />
+
+    @* ==========================================
+       ZUBEREITUNGSSCHRITTE
+       ========================================== *@
+
+    <h2>Zubereitungsschritte</h2>
+
+    <div id="schritteListe">
+
+        @* Gespeicherte Zubereitungsschritte anzeigen *@
+        @for (int i = 0; i < Model.Schritte.Count; i++)
+        {
+            <div class="row g-2 mb-2 schrittZeile">
+
+                <div class="col-md-1">
+                    <span class="schrittNummer">
+                        @(i + 1).
+                    </span>
+                </div>
+
+                <div class="col-md-9">
+                    <textarea asp-for="Schritte[i].Beschreibung"
+                              class="form-control"
+                              placeholder="Zubereitung beschreiben"
+                              required></textarea>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="button"
+                            class="btn btn-danger schrittEntfernen">
+                        Entfernen
+                    </button>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <button type="button"
+            id="schrittHinzufuegen"
+            class="btn btn-outline-success">
+
+        + Schritt hinzufügen
+
+    </button>
+
+    <hr />
+
+    @* ==========================================
+       SPEICHERN UND ABBRECHEN
+       ========================================== *@
+
+    <button type="submit" class="btn btn-primary">
+        Änderungen speichern
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Abbrechen
+    </a>
+
+</form>
+
+@section Scripts {
+
+    <script>
+
+        // ==========================================
+        // ZUTATEN VERWALTEN
+        // ==========================================
+
+        const zutatenListe =
+            document.getElementById("zutatenListe");
+
+        // Index der nächsten Zutat bestimmen.
+        let zutatenIndex = zutatenListe.children.length;
+
+        // ==========================================
+        // ZUTAT HINZUFÜGEN
+        // ==========================================
+
+        document.getElementById("zutatHinzufuegen")
+            .addEventListener("click", function () {
+
+                // Neue HTML-Zeile erstellen.
+                const zeile = document.createElement("div");
+
+                zeile.className =
+                    "row g-2 mb-2 zutatenZeile";
+
+                // Eingabefelder für eine neue Zutat.
+                zeile.innerHTML = `
+
+                    <div class="col-md-5">
+                        <input name="Zutaten[${zutatenIndex}].Name"
+                               class="form-control"
+                               placeholder="Zutat"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input name="Zutaten[${zutatenIndex}].Menge"
+                               type="number"
+                               min="0.01"
+                               step="any"
+                               class="form-control"
+                               placeholder="Menge"
+                               required>
+
+                        <input type="hidden"
+                               name="__Invariant"
+                               value="Zutaten[${zutatenIndex}].Menge">
+                    </div>
+
+                    <div class="col-md-2">
+                        <input name="Zutaten[${zutatenIndex}].Einheit"
+                               class="form-control"
+                               placeholder="Einheit"
+                               required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button"
+                                class="btn btn-danger zutatEntfernen">
+                            Entfernen
+                        </button>
+                    </div>
+                `;
+
+                // Neue Zutatenzeile hinzufügen.
+                zutatenListe.appendChild(zeile);
+
+                // Index erhöhen.
+                zutatenIndex++;
+            });
+
+        // ==========================================
+        // ZUTAT ENTFERNEN
+        // ==========================================
+
+        zutatenListe.addEventListener("click", function (event) {
+
+            const button =
+                event.target.closest(".zutatEntfernen");
+
+            if (button) {
+
+                // Ausgewählte Zutatenzeile entfernen.
+                button.closest(".zutatenZeile").remove();
+
+                // Verbleibende Zutaten neu nummerieren.
+                zutatenNeuNummerieren();
+            }
+        });
+
+        // ==========================================
+        // ZUTATEN NEU NUMMERIEREN
+        // ==========================================
+
+        function zutatenNeuNummerieren() {
+
+            const zeilen =
+                zutatenListe.querySelectorAll(".zutatenZeile");
+
+            zeilen.forEach(function (zeile, index) {
+
+                zeile.querySelectorAll("input")
+                    .forEach(function (feld) {
+
+                        // Namen der Eingabefelder aktualisieren.
+                        feld.name = feld.name.replace(
+                            /Zutaten\[\d+\]/,
+                            `Zutaten[${index}]`
+                        );
+
+                        // Zahlenformat-Information aktualisieren.
+                        if (feld.name === "__Invariant") {
+
+                            feld.value =
+                                `Zutaten[${index}].Menge`;
+                        }
+
+                        // Vorhandene HTML-IDs aktualisieren.
+                        if (feld.id) {
+
+                            feld.id = feld.id.replace(
+                                /Zutaten_\d+__/,
+                                `Zutaten_${index}__`
+                            );
+                        }
+                    });
+            });
+
+            // Index der nächsten Zutat bestimmen.
+            zutatenIndex = zeilen.length;
+        }
+
+        // ==========================================
+        // ZUBEREITUNGSSCHRITTE VERWALTEN
+        // ==========================================
+
+        const schritteListe =
+            document.getElementById("schritteListe");
+
+        // ==========================================
+        // ZUBEREITUNGSSCHRITT HINZUFÜGEN
+        // ==========================================
+
+        document.getElementById("schrittHinzufuegen")
+            .addEventListener("click", function () {
+
+                // Neue Zeile erstellen.
+                const zeile = document.createElement("div");
+
+                zeile.className =
+                    "row g-2 mb-2 schrittZeile";
+
+                zeile.innerHTML = `
+
+                    <div class="col-md-1">
+                        <span class="schrittNummer"></span>
+                    </div>
+
+                    <div class="col-md-9">
+                        <textarea class="form-control"
+                                  placeholder="Zubereitung beschreiben"
+                                  required></textarea>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button"
+                                class="btn btn-danger schrittEntfernen">
+                            Entfernen
+                        </button>
+                    </div>
+                `;
+
+                // Schritt zur Liste hinzufügen.
+                schritteListe.appendChild(zeile);
+
+                // Nummerierung aktualisieren.
+                schritteNeuNummerieren();
+            });
+
+        // ==========================================
+        // ZUBEREITUNGSSCHRITT ENTFERNEN
+        // ==========================================
+
+        schritteListe.addEventListener("click", function (event) {
+
+            const button =
+                event.target.closest(".schrittEntfernen");
+
+            if (button) {
+
+                // Ausgewählten Schritt entfernen.
+                button.closest(".schrittZeile").remove();
+
+                // Verbleibende Schritte neu nummerieren.
+                schritteNeuNummerieren();
+            }
+        });
+
+        // ==========================================
+        // ZUBEREITUNGSSCHRITTE NEU NUMMERIEREN
+        // ==========================================
+
+        function schritteNeuNummerieren() {
+
+            const zeilen =
+                schritteListe.querySelectorAll(".schrittZeile");
+
+            zeilen.forEach(function (zeile, index) {
+
+                // Sichtbare Nummer beginnt bei 1.
+                zeile.querySelector(".schrittNummer")
+                    .textContent = (index + 1) + ".";
+
+                // Listenindex beginnt bei 0.
+                const feld = zeile.querySelector("textarea");
+
+                // Namen für ASP.NET Core aktualisieren.
+                feld.name =
+                    `Schritte[${index}].Beschreibung`;
+
+                // HTML-ID aktualisieren.
+                feld.id =
+                    `Schritte_${index}__Beschreibung`;
+            });
+        }
+
+    </script>
+}

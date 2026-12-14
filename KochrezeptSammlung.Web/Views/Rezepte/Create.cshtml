@@ -1,0 +1,537 @@
+
+@model KochrezeptSammlung.Models.Rezept
+
+@{
+    ViewData["Title"] = "Neues Rezept erstellen";
+}
+
+<h1>Neues Rezept erstellen</h1>
+
+<form asp-controller="Rezepte" asp-action="Create" method="post">
+
+    @* Fehlermeldungen anzeigen *@
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    @* ==========================================
+       REZEPT-SCHNELLIMPORT
+       ========================================== *@
+
+    <div class="card p-3 mb-4">
+
+        <h2>Rezept-Schnellimport</h2>
+
+        <label for="rezeptImport" class="form-label">
+            Bestehendes Rezept einfügen
+        </label>
+
+        <textarea id="rezeptImport"
+                  class="form-control"
+                  rows="10"
+                  placeholder="Hier ein bestehendes Rezept einfügen..."></textarea>
+
+        <div class="mt-3">
+
+            <button type="button"
+                    id="rezeptImportieren"
+                    class="btn btn-success">
+                Rezept übernehmen
+            </button>
+
+            <button type="button"
+                    id="importLeeren"
+                    class="btn btn-secondary">
+                Leeren
+            </button>
+
+        </div>
+
+        <p id="importMeldung" class="mt-2"></p>
+
+    </div>
+
+    @* ==========================================
+       ALLGEMEINE REZEPTDATEN
+       ========================================== *@
+
+    <div class="mb-3">
+        <label asp-for="Titel" class="form-label">Rezeptname</label>
+
+        <input asp-for="Titel"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Portionen" class="form-label">Portionen</label>
+
+        <input asp-for="Portionen"
+               class="form-control"
+               type="number"
+               min="1"
+               required />
+    </div>
+
+    <hr />
+
+    @* ==========================================
+       ZUTATENLISTE
+       ========================================== *@
+
+    <h2>Zutaten</h2>
+
+    <div id="zutatenListe">
+
+        @for (int i = 0; i < Model.Zutaten.Count; i++)
+        {
+            <div class="row g-2 mb-2 zutatenZeile">
+
+                <div class="col-md-5">
+                    <input asp-for="Zutaten[i].Name"
+                           class="form-control"
+                           placeholder="Zutat"
+                           required />
+                </div>
+
+                <div class="col-md-3">
+                    <input asp-for="Zutaten[i].Menge"
+                           type="number"
+                           min="0.01"
+                           step="any"
+                           class="form-control"
+                           placeholder="Menge"
+                           required />
+                </div>
+
+                <div class="col-md-2">
+                    <input asp-for="Zutaten[i].Einheit"
+                           class="form-control"
+                           placeholder="Einheit"
+                           required />
+                </div>
+
+                <div class="col-md-2">
+                    <button type="button"
+                            class="btn btn-danger zutatEntfernen">
+                        Entfernen
+                    </button>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <button type="button"
+            id="zutatHinzufuegen"
+            class="btn btn-outline-success">
+
+        + Zutat hinzufügen
+
+    </button>
+
+    <hr />
+
+    @* ==========================================
+       ZUBEREITUNGSSCHRITTE
+       ========================================== *@
+
+    <h2>Zubereitungsschritte</h2>
+
+    <div id="schritteListe">
+
+        @for (int i = 0; i < Model.Schritte.Count; i++)
+        {
+            <div class="row g-2 mb-2 schrittZeile">
+
+                <div class="col-md-1">
+                    <span class="schrittNummer">
+                        @(i + 1).
+                    </span>
+                </div>
+
+                <div class="col-md-9">
+                    <textarea asp-for="Schritte[i].Beschreibung"
+                              class="form-control"
+                              placeholder="Zubereitung beschreiben"
+                              required></textarea>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="button"
+                            class="btn btn-danger schrittEntfernen">
+                        Entfernen
+                    </button>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <button type="button"
+            id="schrittHinzufuegen"
+            class="btn btn-outline-success">
+
+        + Schritt hinzufügen
+
+    </button>
+
+    <hr />
+
+    @* ==========================================
+       SPEICHERN UND ABBRECHEN
+       ========================================== *@
+
+    <button type="submit" class="btn btn-primary">
+        Rezept speichern
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Abbrechen
+    </a>
+
+</form>
+
+@section Scripts {
+
+    <script>
+
+        // ==========================================
+        // ZUTATEN VERWALTEN
+        // ==========================================
+
+        const zutatenListe =
+            document.getElementById("zutatenListe");
+
+        let zutatenIndex = zutatenListe.children.length;
+
+        // Neue Zutat hinzufügen.
+        document.getElementById("zutatHinzufuegen")
+            .addEventListener("click", function () {
+
+                const zeile = document.createElement("div");
+
+                zeile.className =
+                    "row g-2 mb-2 zutatenZeile";
+
+                zeile.innerHTML = `
+
+                    <div class="col-md-5">
+                        <input name="Zutaten[${zutatenIndex}].Name"
+                               class="form-control"
+                               placeholder="Zutat"
+                               required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input name="Zutaten[${zutatenIndex}].Menge"
+                               type="number"
+                               min="0.01"
+                               step="any"
+                               class="form-control"
+                               placeholder="Menge"
+                               required>
+
+                        <input type="hidden"
+                               name="__Invariant"
+                               value="Zutaten[${zutatenIndex}].Menge">
+                    </div>
+
+                    <div class="col-md-2">
+                        <input name="Zutaten[${zutatenIndex}].Einheit"
+                               class="form-control"
+                               placeholder="Einheit"
+                               required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button"
+                                class="btn btn-danger zutatEntfernen">
+                            Entfernen
+                        </button>
+                    </div>
+                `;
+
+                zutatenListe.appendChild(zeile);
+
+                zutatenIndex++;
+            });
+
+        // Vorhandene Zutat entfernen.
+        zutatenListe.addEventListener("click", function (event) {
+
+            const button =
+                event.target.closest(".zutatEntfernen");
+
+            if (button) {
+
+                button.closest(".zutatenZeile").remove();
+
+                zutatenNeuNummerieren();
+            }
+        });
+
+        // Zutaten nach dem Entfernen neu nummerieren.
+        function zutatenNeuNummerieren() {
+
+            const zeilen =
+                zutatenListe.querySelectorAll(".zutatenZeile");
+
+            zeilen.forEach(function (zeile, index) {
+
+                zeile.querySelectorAll("input")
+                    .forEach(function (feld) {
+
+                        feld.name = feld.name.replace(
+                            /Zutaten\[\d+\]/,
+                            `Zutaten[${index}]`
+                        );
+
+                        if (feld.name === "__Invariant") {
+                            feld.value =
+                                `Zutaten[${index}].Menge`;
+                        }
+
+                        if (feld.id) {
+                            feld.id = feld.id.replace(
+                                /Zutaten_\d+__/,
+                                `Zutaten_${index}__`
+                            );
+                        }
+                    });
+            });
+
+            zutatenIndex = zeilen.length;
+        }
+
+        // ==========================================
+        // ZUBEREITUNGSSCHRITTE VERWALTEN
+        // ==========================================
+
+        const schritteListe =
+            document.getElementById("schritteListe");
+
+        // Neuen Zubereitungsschritt hinzufügen.
+        document.getElementById("schrittHinzufuegen")
+            .addEventListener("click", function () {
+
+                const zeile = document.createElement("div");
+
+                zeile.className =
+                    "row g-2 mb-2 schrittZeile";
+
+                zeile.innerHTML = `
+
+                    <div class="col-md-1">
+                        <span class="schrittNummer"></span>
+                    </div>
+
+                    <div class="col-md-9">
+                        <textarea class="form-control"
+                                  placeholder="Zubereitung beschreiben"
+                                  required></textarea>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button"
+                                class="btn btn-danger schrittEntfernen">
+                            Entfernen
+                        </button>
+                    </div>
+                `;
+
+                schritteListe.appendChild(zeile);
+
+                schritteNeuNummerieren();
+            });
+
+        // Zubereitungsschritt entfernen.
+        schritteListe.addEventListener("click", function (event) {
+
+            const button =
+                event.target.closest(".schrittEntfernen");
+
+            if (button) {
+
+                button.closest(".schrittZeile").remove();
+
+                schritteNeuNummerieren();
+            }
+        });
+
+        // Zubereitungsschritte neu nummerieren.
+        function schritteNeuNummerieren() {
+
+            const zeilen =
+                schritteListe.querySelectorAll(".schrittZeile");
+
+            zeilen.forEach(function (zeile, index) {
+
+                zeile.querySelector(".schrittNummer")
+                    .textContent = (index + 1) + ".";
+
+                const feld = zeile.querySelector("textarea");
+
+                feld.name =
+                    `Schritte[${index}].Beschreibung`;
+
+                feld.id =
+                    `Schritte_${index}__Beschreibung`;
+            });
+        }
+
+        // ==========================================
+        // REZEPT-SCHNELLIMPORT
+        // ==========================================
+
+        document.getElementById("rezeptImportieren")
+            .addEventListener("click", function () {
+
+                const text =
+                    document.getElementById("rezeptImport").value;
+
+                const meldung =
+                    document.getElementById("importMeldung");
+
+                // Text in einzelne Zeilen aufteilen.
+                const zeilen = text.split("\n")
+                    .map(zeile => zeile.trim())
+                    .filter(zeile => zeile.length > 0);
+
+                // Rezeptabschnitte suchen.
+                const zutatenStart = zeilen.findIndex(
+                    zeile => /^Zutaten\s*:?$/i.test(zeile));
+
+                const schritteStart = zeilen.findIndex(
+                    zeile => /^Zubereitung\s*:?$/i.test(zeile));
+
+                const portionenZeile = zeilen.find(
+                    zeile => /^Portionen\s*:/i.test(zeile));
+
+                const portionen = Number(
+                    portionenZeile?.split(":")[1]?.trim());
+
+                // Rezeptformat überprüfen.
+                if (zutatenStart < 1
+                    || schritteStart <= zutatenStart + 1
+                    || !Number.isInteger(portionen)
+                    || portionen <= 0
+                    || portionen > 2147483647
+                    || schritteStart === zeilen.length - 1)
+                {
+                    meldung.className = "mt-2 text-danger";
+
+                    meldung.textContent =
+                        "Bitte das vorgegebene Rezeptformat verwenden.";
+
+                    return;
+                }
+
+                // Zutaten auslesen.
+                const zutaten = zeilen
+                    .slice(zutatenStart + 1, schritteStart)
+                    .map(zeile =>
+                        zeile.match(
+                            /^(\d+(?:[.,]\d+)?)\s+(\S+)\s+(.+)$/
+                        ));
+
+                // Zubereitungsschritte auslesen.
+                const schritte = zeilen
+                    .slice(schritteStart + 1)
+                    .map(zeile =>
+                        zeile.replace(/^\d+[.)]\s*/, "").trim());
+
+                // Zutaten überprüfen.
+                if (zutaten.some(zutat =>
+                    !zutat
+                    || Number(zutat[1].replace(",", ".")) < 0.01))
+                {
+                    meldung.className = "mt-2 text-danger";
+
+                    meldung.textContent =
+                        "Zutaten im Format 200 g Spaghetti eingeben.";
+
+                    return;
+                }
+
+                // Leere Zubereitungsschritte überprüfen.
+                if (schritte.some(schritt => schritt.length === 0)) {
+
+                    meldung.className = "mt-2 text-danger";
+
+                    meldung.textContent =
+                        "Bitte alle Zubereitungsschritte ausfüllen.";
+
+                    return;
+                }
+
+                // Überschreiben bestätigen.
+                if (!confirm(
+                    "Rezept übernehmen und aktuelle Eingaben ersetzen?"))
+                {
+                    return;
+                }
+
+                // Titel und Portionen übernehmen.
+                document.getElementById("Titel").value =
+                    zeilen[0];
+
+                document.getElementById("Portionen").value =
+                    portionen;
+
+                // Bisherige Zutatenfelder entfernen.
+                zutatenListe.innerHTML = "";
+
+                zutatenNeuNummerieren();
+
+                // Importierte Zutaten hinzufügen.
+                zutaten.forEach(function (zutat) {
+
+                    document.getElementById("zutatHinzufuegen")
+                        .click();
+
+                    const zeile = zutatenListe.lastElementChild;
+
+                    zeile.querySelector('[name$=".Name"]').value =
+                        zutat[3];
+
+                    zeile.querySelector('[name$=".Menge"]').value =
+                        zutat[1].replace(",", ".");
+
+                    zeile.querySelector('[name$=".Einheit"]').value =
+                        zutat[2];
+                });
+
+                // Bisherige Zubereitungsschritte entfernen.
+                schritteListe.innerHTML = "";
+
+                // Importierte Zubereitungsschritte hinzufügen.
+                schritte.forEach(function (beschreibung) {
+
+                    document.getElementById("schrittHinzufuegen")
+                        .click();
+
+                    const zeile = schritteListe.lastElementChild;
+
+                    zeile.querySelector("textarea").value =
+                        beschreibung;
+                });
+
+                // Erfolgsmeldung anzeigen.
+                meldung.className = "mt-2 text-success";
+
+                meldung.textContent =
+                    "Rezept erfolgreich übernommen. Bitte Angaben prüfen.";
+            });
+
+        // Importtext leeren.
+        document.getElementById("importLeeren")
+            .addEventListener("click", function () {
+
+                document.getElementById("rezeptImport").value = "";
+
+                document.getElementById("importMeldung").textContent = "";
+            });
+
+    </script>
+}

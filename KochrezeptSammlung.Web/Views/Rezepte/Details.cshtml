@@ -1,0 +1,48 @@
+@model KochrezeptSammlung.Models.Rezept
+
+@* Titel und Portionszahl anzeigen *@
+<h1>@Model.Titel</h1>
+<p>@Model.Portionen Portionen</p>
+
+<h2>Zubereitung</h2>
+
+<ol>
+    @foreach (var schritt in Model.Schritte)
+    {
+        <li>@schritt.Beschreibung</li>
+    }
+</ol>
+
+<h2>Zutaten</h2>
+
+<ul>
+    @foreach (var zutat in Model.Zutaten)
+    {
+        <li>
+            @zutat.Menge @zutat.Einheit @zutat.Name
+        </li>
+    }
+</ul>
+
+@* Außerhalb der foreach-Schleife *@
+<a asp-controller="Rezepte"
+   asp-action="Edit"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+
+    Rezept bearbeiten
+
+</a>
+
+@* Formular zum Archivieren *@
+<form asp-controller="Rezepte"
+      asp-action="Archivieren"
+      asp-route-id="@Model.Id"
+      method="post"
+      class="mt-2">
+
+    <button type="submit" class="btn btn-warning">
+        Rezept archivieren
+    </button>
+
+</form>

@@ -1,0 +1,28 @@
+﻿@{
+    // Titel für den Browser-Tab setzen.
+    ViewData["Title"] = "Startseite";
+}
+
+<section class="bg-light rounded p-4 p-md-5 my-4">
+    <h1 class="display-5 fw-bold">Meine Kochrezeptsammlung</h1>
+    <p class="lead">
+        Finde deine Rezepte und sieh dir die Zubereitung Schritt für Schritt an.
+    </p>
+
+    @* Der Link führt zur Index-Methode im RezepteController. *@
+    <a asp-controller="Rezepte" asp-action="Index" class="btn btn-primary">
+        Rezepte ansehen
+    </a>
+  
+    @* Öffnet den Rezepteditor *@
+<a asp-controller="Rezepte" asp-action="Create"
+   class="btn btn-success">
+    Neues Rezept erstellen
+</a>
+
+<a asp-controller="Rezepte"
+   asp-action="Archiv"
+   class="btn btn-secondary">
+    Archiv öffnen
+</a>
+</section>
