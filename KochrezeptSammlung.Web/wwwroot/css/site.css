@@ -1,31 +1,284 @@
-html {
-  font-size: 14px;
+/* =========================================
+   FARBEN UND GRUNDEINSTELLUNGEN
+   ========================================= */
+
+:root {
+    --background: #f8f6f0;
+    --surface: #ffffff;
+    --primary: #365a43;
+    --primary-hover: #294634;
+    --text: #263d2e;
+    --muted: #68776a;
+    --border: #e2e5dc;
 }
 
-@media (min-width: 768px) {
-  html {
+html {
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+body > .container {
+    flex: 1;
+    padding-top: 30px;
+    padding-bottom: 40px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.navbar {
+    background-color: var(--surface) !important;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary) !important;
+}
+
+.nav-link {
+    color: var(--muted) !important;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* =========================================
+   ÜBERSCHRIFTEN
+   ========================================= */
+
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 2.3rem;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+}
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+/* =========================================
+   STARTSEITE – HERO
+   ========================================= */
+
+.hero-section {
+    background-color: #e8ede2;
+    border-radius: 24px;
+    padding: 60px 40px;
+    margin-bottom: 30px;
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+    max-width: 650px;
+}
+
+.hero-section p {
+    max-width: 500px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   DASHBOARD
+   ========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    display: block;
+    background-color: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    color: var(--primary);
+}
+
+.dashboard-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e8ede2;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* =========================================
+   ALLGEMEINE KARTEN
+   ========================================= */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* =========================================
+   FORMULARE
+   ========================================= */
+
+.form-control {
+    border: 1px solid #d9dfd6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(54, 90, 67, 0.12);
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+textarea.form-control {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.zutatenZeile,
+.schrittZeile {
+    margin-bottom: 12px !important;
+    align-items: center;
+}
+
+/* =========================================
+   SCHALTFLÄCHEN
+   ========================================= */
+
+.btn {
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-weight: 500;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-outline-success {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.btn-danger {
+    background-color: #a84b42;
+    border-color: #a84b42;
+}
+
+.btn-danger:hover {
+    background-color: #8e3e36;
+    border-color: #8e3e36;
+}
+
+/* =========================================
+   FUSSZEILE
+   ========================================= */
+
+.footer {
+    background-color: white;
+    color: var(--muted);
+    padding: 20px 0;
+    position: static;
+}
+
+hr {
+    border-color: var(--border);
+    margin: 28px 0;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-section {
+        padding: 35px 25px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
 }

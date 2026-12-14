@@ -1,25 +1,74 @@
-@model IEnumerable<KochrezeptSammlung.Models.Rezept>
-
-<h1>Kochrezeptsammlung</h1>
-@if (TempData["Meldung"] is string meldung)
-{
-    <div class="alert alert-info">
-        @meldung
-    </div>
+@{
+    ViewData["Title"] = "Mein Kochbuch";
 }
 
-<ul>
-    @* Für jedes Rezept eine Zeile anzeigen. *@
-    @foreach (var rezept in Model)
-    {
-        <li>
-            <a asp-action="Details" asp-route-id="@rezept.Id">@rezept.Titel</a>
-            – @rezept.Portionen Portionen
-        </li>
-    }
-    <a asp-controller="Rezepte" asp-action="Zufall" class="btn btn-primary">
+<section class="hero-section">
 
-        Zufallsrezept
+    <h1>Was kochen wir heute?</h1>
+
+    <p>
+        Sammle deine Lieblingsrezepte und entdecke
+        neue Kochideen.
+    </p>
+
+    <a asp-controller="Rezepte"
+       asp-action="Index"
+       class="btn btn-primary">
+
+        Rezepte entdecken
 
     </a>
-</ul>
+
+</section>
+
+<div class="dashboard-grid">
+
+    <a asp-controller="Rezepte"
+       asp-action="Index"
+       class="dashboard-card">
+
+        <span class="dashboard-icon">📖</span>
+
+        <h2>Meine Rezepte</h2>
+
+        <p>Alle Lieblingsrezepte ansehen</p>
+
+    </a>
+
+    <a asp-controller="Rezepte"
+       asp-action="Create"
+       class="dashboard-card">
+
+        <span class="dashboard-icon">＋</span>
+
+        <h2>Neues Rezept</h2>
+
+        <p>Rezepte erstellen oder importieren</p>
+
+    </a>
+
+    <a asp-controller="Rezepte"
+       asp-action="Zufall"
+       class="dashboard-card">
+
+        <span class="dashboard-icon">🎲</span>
+
+        <h2>Überrasch mich</h2>
+
+        <p>Eine zufällige Kochidee entdecken</p>
+
+    </a>
+
+    <a asp-controller="Rezepte"
+       asp-action="Archiv"
+       class="dashboard-card">
+
+        <span class="dashboard-icon">🗂️</span>
+
+        <h2>Rezeptarchiv</h2>
+
+        <p>Archivierte Rezepte verwalten</p>
+
+    </a>
+
+</div>
